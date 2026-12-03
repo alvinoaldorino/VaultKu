@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaultku"
+version = "1.0.0"
+description = "Password manager lokal terenkripsi berbasis Argon2id dan AES-256-GCM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "argon2-cffi>=23.1.0",
+    "cryptography>=42.0.0",
+    "pyperclip>=1.8.2",
+]
+
+[project.scripts]
+vaultku = "vaultku.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
